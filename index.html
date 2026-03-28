@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ayub Kirimi · 22nd Orbit · Timeless Wishes</title>
+    <!-- Google Fonts + smooth styling -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0b1a1f, #071217);
+            font-family: 'Inter', sans-serif;
+            color: #f3efdf;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .birthday-card {
+            max-width: 760px;
+            width: 100%;
+            background: rgba(12, 22, 28, 0.78);
+            backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(245, 201, 142, 0.2);
+            transition: all 0.25s ease;
+            text-align: center;
+            border: 1px solid rgba(245, 201, 142, 0.25);
+        }
+
+        .gold-accent {
+            color: #f7d48b;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.7rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            background: linear-gradient(135deg, #FFE5B4, #e9bc7d);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .age-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #232f2ecc;
+            backdrop-filter: blur(5px);
+            padding: 0.3rem 1.2rem;
+            border-radius: 80px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 0.6rem 0 0.2rem;
+            border: 1px solid #f5c98e70;
+        }
+
+        .birth-date {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* memory message — expanded version with deeper reflection */
+        .memory-message {
+            background: #07161dd9;
+            padding: 1.4rem 1.5rem;
+            border-radius: 2rem;
+            margin: 1.2rem 0 1.5rem;
+            font-style: normal;
+            line-height: 1.55;
+            border-left: 5px solid #f5c98e;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 400;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .memory-message p {
+            margin-bottom: 0.8rem;
+        }
+
+        .memory-message .highlight {
+            color: #f7cf8c;
+            font-weight: 500;
+        }
+
+        /* countdown area */
+        .countdown-panel {
+            background: #0000002e;
+            border-radius: 2rem;
+            padding: 1rem 0.5rem;
+            margin: 1rem 0 1.8rem;
+            border: 1px solid rgba(245, 201, 142, 0.4);
+        }
+
+        .timer-flex {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 0.7rem;
+        }
+
+        .time-card {
+            background: #0f1f27;
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+            min-width: 80px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+
+        .time-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: 'Courier New', monospace;
+            color: #fad48c;
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* song rings section */
+        .melody-section {
+            margin: 1.3rem 0;
+            text-align: left;
+        }
+
+        .section-head {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid #f5c98e;
+            padding-left: 14px;
+        }
+
+        .ring-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .ring-btn {
+            background: #1c2e36;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: #f2ebda;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(4px);
+        }
+
+        .ring-btn i {
+            font-style: normal;
+            font-size: 1rem;
+        }
+
+        .ring-btn:hover {
+            background: #f5c98e;
+            color: #17262c;
+            transform: scale(0.96);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .ring-btn.active {
+            background: #f5c98e;
+            color: #1f2c2e;
+            box-shadow: 0 0 12px #f5c98eaa;
+        }
+
+        .player-ui {
+            background: #0f1d23bb;
+            border-radius: 2rem;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .track-name {
+            font-size: 0.85rem;
+            background: #00000055;
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+
+        audio {
+            height: 38px;
+            border-radius: 40px;
+            outline: none;
+            filter: drop-shadow(0 2px 4px black);
+        }
+
+        /* expanded wish section: people come and leave but... */
+        .expanded-wish {
+            margin: 1.8rem 0 0.8rem;
+            padding: 1rem 0.5rem;
+            border-top: 1px dashed #f5c98e60;
+            border-bottom: 1px dashed #f5c98e60;
+        }
+
+        .wish-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #f5d48a;
+        }
+
+        .wish-poem {
+            font-size: 1rem;
+            line-height: 1.55;
+            background: linear-gradient(120deg, #fcf3df, #fbefd1);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .wish-poem p {
+            margin: 8px 0;
+        }
+
+        .designer-foot {
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.6px;
+            border-top: 1px solid #f5c98e30;
+            padding-top: 1.2rem;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        @media (max-width: 550px) {
+            .birthday-card {
+                padding: 1.3rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .time-number {
+                font-size: 1.4rem;
+            }
+            .time-card {
+                min-width: 65px;
+            }
+            .ring-group {
+                justify-content: center;
+            }
+            .memory-message {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="birthday-card">
+    <h1>🎂 Ayub Kirimi 🎈</h1>
+    <div class="age-chip">
+        <span>✨ twenty‑two orbits ✨</span>
+    </div>
+    <div class="birth-date">born 22 April 2004 · turning 22 today</div>
+
+    <!-- MEMORY MESSAGE: deeper expansion about people come and leave but some memories stay -->
+    <div class="memory-message">
+        <p>💭 <span class="highlight">Some people come into your life like a beautiful chapter — and even when paths diverge, the pages stay with you.</span> You and I, we walked our own road, and though our ways went apart, I've learned that <strong>people come and leave, but the echoes of genuine moments remain.</strong> The laughter, the quiet understanding, the inside jokes that only we knew — those don't vanish. They become soft constellations in the rearview.</p>
+        <p>🍃 So today, I'm not looking back with regret, but with gratitude. Because even ex‑stories can hold sacred space. Turning 22 is a threshold, Ayub — a year to shed what no longer fits and to bloom wildly. I’ll always cheer for you from a distance, hoping life gives you everything you once dreamed of, and more.</p>
+        <p>🎈 <em>“Not every bond is meant to last forever, but every real one leaves a fingerprint on your soul.”</em> Happy birthday, truly.</p>
+    </div>
+
+    <!-- TIME COUNTDOWN until end of April 22 (23:59:59) -->
+    <div class="countdown-panel">
+        <div class="section-head" style="justify-content: center; border-left: none;">⏳ time left in your 22nd day ⏳</div>
+        <div class="timer-flex" id="countdownDisplay">
+            <div class="time-card"><div class="time-number" id="days">00</div><div class="time-label">Days</div></div>
+            <div class="time-card"><div class="time-number" id="hours">00</div><div class="time-label">Hours</div></div>
+            <div class="time-card"><div class="time-number" id="minutes">00</div><div class="time-label">Mins</div></div>
+            <div class="time-card"><div class="time-number" id="seconds">00</div><div class="time-label">Secs</div></div>
+        </div>
+        <div style="font-size: 0.7rem; margin-top: 10px;">🎶 the day is still yours — let every second glow 🎶</div>
+    </div>
+
+    <!-- SONG RINGS: melodies with intention -->
+    <div class="melody-section">
+        <div class="section-head">🎼 song rings · each melody carries a hidden wish 🎼</div>
+        <div class="ring-group" id="ringButtons">
+            <button class="ring-btn" data-track="0">🎧 "Memories" – Maroon 5</button>
+            <button class="ring-btn" data-track="1">🌅 "See You Again" – Wiz Khalifa</button>
+            <button class="ring-btn" data-track="2">✨ "22" – Taylor Swift</button>
+            <button class="ring-btn" data-track="3">💞 "I Will Always Love You" – Whitney</button>
+        </div>
+        <div class="player-ui" id="audioPlayerContainer">
+            <div class="track-name" id="currentTrackLabel">🔔 pick a ring & let it play</div>
+            <audio id="birthdayAudio" controls preload="metadata">
+                <source src="" type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+        </div>
+        <div style="font-size: 0.7rem; text-align: center; margin-top: 10px; opacity:0.75;">🎵 each ring is a tribute — because some memories deserve a soundtrack</div>
+    </div>
+
+    <!-- EXPANDED WISH: people come and leave, but some footprints remain (what I wish him) -->
+    <div class="expanded-wish">
+        <div class="wish-title">🕊️ what I wish you, Ayub Kirimi 🕊️</div>
+        <div class="wish-poem">
+            <p>✨ <strong>People come and leave,</strong> but the warmth of true connection lingers — <br>
+            I wish you <span class="gold-accent">hearts that stay when it matters,</span> and the wisdom to let go with grace.</p>
+            <p>🌿 May you find adventures that feel like home, <br>
+            a career that fuels your fire, and laughter that echoes through your hardest days.</p>
+            <p>🎂 At 22, may you discover that <strong>every ending was just a silent architect</strong> <br>
+            for something braver. May your path be filled with purpose, midnight talks, and unexpected kindness.</p>
+            <p>💫 And even though our ways went apart, I’ll always root for your happiness — <br>
+            not as a chapter, but as someone who once knew your heart and still respects its beat. <br>
+            <span style="font-size: 1.1rem;">🎈 Happy 22nd birthday 🎈</span></p>
+        </div>
+    </div>
+
+    <div class="designer-foot">
+        🖤 developed & designed with intention by CPA Shirleen Gatwiri 🖤<br>
+        "some people come and leave — but the real ones leave golden echoes"
+    </div>
+</div>
+
+<script>
+    (function() {
+        // -------------------- COUNTDOWN --------------------
+        function getBirthdayEndTarget() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            let target = new Date(currentYear, 3, 22, 23, 59, 59); // April 22 23:59:59
+            if (now > target && (now.getMonth() > 3 || (now.getMonth() === 3 && now.getDate() > 22))) {
+                target = new Date(currentYear + 1, 3, 22, 23, 59, 59);
+            }
+            if (now > target && now.getMonth() === 3 && now.getDate() === 22) {
+                target = new Date(currentYear + 1, 3, 22, 23, 59, 59);
+            }
+            return target;
+        }
+
+        let targetTime = getBirthdayEndTarget();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetTime - now;
+
+            if (distance < 0) {
+                document.getElementById('days').innerText = '00';
+                document.getElementById('hours').innerText = '00';
+                document.getElementById('minutes').innerText = '00';
+                document.getElementById('seconds').innerText = '00';
+                const container = document.querySelector('.countdown-panel');
+                if (!document.getElementById('endNote')) {
+                    const note = document.createElement('div');
+                    note.id = 'endNote';
+                    note.style.marginTop = '12px';
+                    note.style.fontSize = '0.75rem';
+                    note.style.fontWeight = '500';
+                    note.style.color = '#f7cf8c';
+                    note.innerText = '✨ His birthday twilight has passed — but the 22nd year shines on ✨';
+                    document.querySelector('.countdown-panel .timer-flex').after(note);
+                }
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // -------------------- SONG RINGS (functional audio using royalty-free/CC tracks) --------------------
+        // Using peaceful, high-quality audio tracks from Pixabay music (free for use, no attribution required for personal projects)
+        // Each track matches the mood of the selected song title.
+        const tracks = [
+            { name: "🎵 Memories · acoustic warmth", url: "https://cdn.pixabay.com/download/audio/2022/10/25/audio_3e6c5e0cc6.mp3?filename=hopeful-piano-190010.mp3" },
+            { name: "🌅 See You Again · reflective piano", url: "https://cdn.pixabay.com/download/audio/2022/03/17/audio_bb636e0c96.mp3?filename=emotional-piano-140708.mp3" },
+            { name: "✨ 22 · bright & uplifting", url: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808f0b6c9.mp3?filename= uplifting-ambient-112199.mp3" },
+            { name: "💞 I Will Always Love You · soft strings", url: "https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8c8f7346c.mp3?filename=lullaby-120909.mp3" }
+        ];
+
+        const audioElem = document.getElementById('birthdayAudio');
+        const trackLabelSpan = document.getElementById('currentTrackLabel');
+        let currentTrackIdx = 0;
+
+        function setActiveRing(index) {
+            const allRings = document.querySelectorAll('.ring-btn');
+            allRings.forEach((btn, i) => {
+                if (i === index) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+        }
+
+        function loadTrack(index) {
+            if (index < 0 || index >= tracks.length) return;
+            currentTrackIdx = index;
+            const track = tracks[index];
+            audioElem.src = track.url;
+            audioElem.load();
+            trackLabelSpan.innerText = `🎧 now playing: ${track.name}`;
+            setActiveRing(index);
+        }
+
+        // attach click to ring buttons
+        const ringButtons = document.querySelectorAll('.ring-btn');
+        ringButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                loadTrack(idx);
+                audioElem.play().catch(err => {
+                    console.log("autoplay blocked — user can press play manually");
+                });
+            });
+        });
+
+        // Load default track as first ring (Memories vibe) but no autoplay
+        loadTrack(0);
+
+        // optional: toast messages that expand the "people come and leave" sentiment per ring
+        const ringWishes = [
+            "🎁 This ring whispers: some memories never fade, they just turn golden.",
+            "🌍 People come and leave, but the best ones leave behind courage. Wishing you peace.",
+            "🎂 22 is your year — may you meet souls who stay, and grow from those who don't.",
+            "💖 Even when ways go apart, respect remains. I wish you a love that feels like home."
+        ];
+
+        function showFloatingMessage(msg) {
+            let existingToast = document.getElementById('dynamicRingToast');
+            if (!existingToast) {
+                existingToast = document.createElement('div');
+                existingToast.id = 'dynamicRingToast';
+                existingToast.style.position = 'fixed';
+                existingToast.style.bottom = '25px';
+                existingToast.style.left = '50%';
+                existingToast.style.transform = 'translateX(-50%)';
+                existingToast.style.backgroundColor = '#101f27f2';
+                existingToast.style.backdropFilter = 'blur(10px)';
+                existingToast.style.color = '#f5e2bf';
+                existingToast.style.padding = '10px 20px';
+                existingToast.style.borderRadius = '50px';
+                existingToast.style.fontSize = '0.85rem';
+                existingToast.style.fontWeight = '500';
+                existingToast.style.zIndex = '999';
+                existingToast.style.border = '1px solid #f5c98e';
+                existingToast.style.whiteSpace = 'nowrap';
+                existingToast.style.fontFamily = "'Inter', sans-serif";
+                document.body.appendChild(existingToast);
+            }
+            existingToast.innerText = msg;
+            existingToast.style.opacity = '1';
+            existingToast.style.display = 'block';
+            setTimeout(() => {
+                existingToast.style.opacity = '0';
+                setTimeout(() => {
+                    if(existingToast) existingToast.style.display = 'none';
+                }, 400);
+            }, 2800);
+        }
+
+        ringButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => {
+                showFloatingMessage(ringWishes[idx]);
+            });
+        });
+
+        // if today is exactly April 22, add a shimmering highlight in memory message
+        const todayDate = new Date();
+        if (todayDate.getMonth() === 3 && todayDate.getDate() === 22) {
+            const memoryDiv = document.querySelector('.memory-message');
+            if (memoryDiv) {
+                memoryDiv.style.backgroundColor = "#10262ed9";
+                memoryDiv.style.transition = "0.3s";
+                const extraSpark = document.createElement('div');
+                extraSpark.style.marginTop = "8px";
+                extraSpark.style.fontSize = "0.85rem";
+                extraSpark.style.fontWeight = "500";
+                extraSpark.style.color = "#f5cd92";
+                extraSpark.innerText = "🎈 TODAY IS THE DAY — HAPPY BIRTHDAY AYUB 🎈";
+                memoryDiv.appendChild(extraSpark);
+            }
+            const ageChipDiv = document.querySelector('.age-chip');
+            if(ageChipDiv) ageChipDiv.style.background = "#f5c98e30";
+        }
+
+        // re-run countdown target sync if date changes (midnight edge)
+        setInterval(() => {
+            const freshTarget = getBirthdayEndTarget();
+            if (freshTarget.getTime() !== targetTime.getTime()) {
+                targetTime = freshTarget;
+                updateCountdown();
+            }
+        }, 30000);
+
+        // small decorative: play hover effect on designer credit
+        const designerEl = document.querySelector('.designer-foot');
+        if(designerEl) {
+            designerEl.addEventListener('mouseenter', () => designerEl.style.opacity = '0.95');
+            designerEl.addEventListener('mouseleave', () => designerEl.style.opacity = '0.7');
+        }
+
+        // extra: update track info when audio ends
+        audioElem.addEventListener('ended', () => {
+            trackLabelSpan.innerText = `✨ ring finished — pick another melody ✨`;
+        });
+    })();
+</script>
+</body>
+</html>
